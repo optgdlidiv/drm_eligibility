@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DRM Eligibility Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>DRM Eligibility Simulation</h1></header>
+<main>
+  <section class="card" id="loadCard">
+    <h2>Officer list</h2>
+    <label class="file">Choose the officer list (.xlsx or .csv)
+      <input type="file" id="file" accept=".xlsx,.csv">
+    </label>
+    <p class="hint">In Google Sheets: File, Download, Microsoft Excel (.xlsx). The file is read on this device only and is never uploaded.</p>
+    <p id="status" role="status"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Selection</h2>
+      <div class="controls">
+        <div class="field">
+          <span class="label" id="svcLabel">Service</span>
+          <details id="svcDrop" class="drop">
+            <summary aria-labelledby="svcLabel svcText"><span id="svcText"></span></summary>
+            <div class="menu">
+              <div class="menuTools"><button type="button" id="svcAll" class="link">Select all</button><button type="button" id="svcNone" class="link">Clear</button></div>
+              <div id="svcList"></div>
+            </div>
+          </details>
+        </div>
+        <label class="field"><span class="label">Cycle</span>
+          <select id="month"><option value="Jul">July</option><option value="Dec">December</option></select></label>
+        <label class="field"><span class="label">Year</span><select id="year"></select></label>
+        <label class="field"><span class="label">Officers per service</span>
+          <input type="number" id="count" min="1" max="999" inputmode="numeric"></label>
+        <button type="button" id="add" class="primary">Select officers</button>
+      </div>
+      <p id="formError" class="error" role="alert"></p>
+      <div class="cyclesRow">
+        <div id="chips"></div>
+        <button type="button" id="pattern" class="link">Use July 2027, Dec 2028, July 2029, Dec 2030</button>
+        <button type="button" id="clear" class="link">Clear cycles</button>
+      </div>
+      <p id="gap" class="short"></p>
+      <details class="rules">
+        <summary>Rules and starting points</summary>
+        <p>One cycle a year. Officers must be under 52 on 1 January of the cycle year.</p>
+        <div class="controls">
+          <label class="check"><input type="checkbox" id="noRepeat" checked> Do not select an officer again in a later cycle</label>
+        </div>
+        <div id="starts"></div>
+      </details>
+    </section>
+    <div id="toolbar" hidden><button type="button" id="csv">Download CSV</button> <button type="button" id="print">Print</button></div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+</main>
+<script src="rules.js"></script>
+<script src="reader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
